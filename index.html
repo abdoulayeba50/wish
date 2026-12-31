@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un message pour accueillir 2027 avec douceur et élégance.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Minuit 2027 — Un message pour toi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__line"></span>
+      <span class="brand__text">Minuit <span class="brand__year">2027</span></span>
+      <span class="brand__line"></span>
+    </div>
+    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Activer le son">
+      <span class="sound-btn__dot" aria-hidden="true"></span>
+      <span class="sound-btn__text" id="sound-label">Son</span>
+    </button>
+  </header>
+
+  <main class="app">
+    <!-- Scene 1: Intro -->
+    <section class="scene is-active" id="scene-intro" data-scene="intro">
+      <div class="scene__content">
+        <p class="eyebrow">Une expérience à partager</p>
+        <h1 class="hero-title">
+          <span class="hero-title__line reveal">Certaines personnes méritent</span>
+          <span class="hero-title__line reveal">qu'on prenne un instant pour elles.</span>
+        </h1>
+        <p class="hero-sub reveal">Et si cet instant était pour toi ?</p>
+        <div class="actions reveal">
+          <button class="btn" id="btn-start" type="button">Découvrir mon message</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Name -->
+    <section class="scene" id="scene-name" data-scene="name">
+      <div class="scene__content scene__content--narrow">
+        <p class="eyebrow">Avant de commencer</p>
+        <h2 class="title reveal">Mais avant,<br><span class="title__soft">comment puis-je t'appeler ?</span></h2>
+        <form class="name-form reveal" id="name-form" novalidate>
+          <label class="field" for="name-input">
+            <span class="field__label">Ton prénom</span>
+            <input class="field__input" id="name-input" type="text" name="name" maxlength="24" autocomplete="given-name" placeholder="Écris ton prénom ici">
+            <span class="field__line" aria-hidden="true"></span>
+          </label>
+          <p class="field__error" id="name-error" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn" type="submit">Continuer</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Scene 3: Immersion -->
+    <section class="scene" id="scene-immersion" data-scene="immersion">
+      <div class="scene__content scene__content--narrow">
+        <p class="eyebrow">Un instant pour toi</p>
+        <p class="immersion-name reveal">Alors, <span class="gold" id="name-immersion">toi</span>...</p>
+        <p class="immersion-text reveal">Avant de tourner définitivement la page de 2026, prends quelques secondes.</p>
+        <p class="immersion-text immersion-text--soft reveal">Pour respirer. Pour ressentir. Pour te souvenir du chemin parcouru.</p>
+        <div class="actions reveal">
+          <button class="btn" id="btn-to-message" type="button">Poursuivre</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Message -->
+    <section class="scene" id="scene-message" data-scene="message">
+      <div class="scene__content scene__content--wide">
+        <p class="eyebrow">Pour <span id="name-message">toi</span></p>
+        <h2 class="title reveal">Ce que 2026 a laissé,<br><span class="title__soft">et ce que 2027 peut offrir.</span></h2>
+        <div class="letter reveal">
+          <p><span class="letter__drop">I</span>l y a eu des jours légers, et d'autres qui ont pesé plus lourd que prévu. Des moments de doute, des combats silencieux, et pourtant tu as continué. Pas à pas. C'est déjà immense.</p>
+          <p>Il y a aussi eu ces petites victoires qu'on oublie trop vite : un sourire retrouvé, une peur apprivoisée, une main tendue au bon moment. Des personnes qui sont restées, d'autres qui sont arrivées sans prévenir, et certaines qui ont laissé une trace douce.</p>
+          <p><span class="gold" id="name-letter">Toi</span>, tu as porté des rêves que tout le monde ne voyait pas. Certains ont pris forme. D'autres attendent encore leur heure. Garde-les précieusement. Les plus belles choses naissent souvent quand on croit avoir tout essayé.</p>
+          <p class="letter__closing">Pour 2027, je te souhaite plus que du bonheur. Je te souhaite la paix dans les jours calmes, la force dans les jours flous, des rires qui font du bien, et des personnes qui te rappellent à quel point tu comptes. Que cette année t'apporte l'amour qui rassure, l'amitié qui élève, et cette douceur intérieure qui fait tenir debout.</p>
+        </div>
+        <div class="actions reveal">
+          <button class="btn" id="btn-to-reveal" type="button">Accueillir 2027</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Reveal -->
+    <section class="scene scene--center" id="scene-reveal" data-scene="reveal">
+      <div class="scene__content">
+        <p class="eyebrow">C'est l'heure</p>
+        <p class="pre-reveal reveal">Ferme les yeux un instant... puis ouvre-les.</p>
+        <h2 class="reveal-title" id="reveal-title">
+          <span class="reveal-title__hello">HELLO,</span>
+          <span class="reveal-title__year">2027.</span>
+        </h2>
+        <div class="divider reveal" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+        <p class="reveal-text reveal">Une nouvelle année. De nouvelles possibilités.</p>
+        <p class="reveal-text reveal">Et surtout, mille raisons de croire que le meilleur reste à venir.</p>
+        <p class="reveal-personal reveal">Cette année est à toi, <span class="gold" id="name-reveal">toi</span>.</p>
+        <div class="actions reveal">
+          <button class="btn" id="btn-to-final" type="button">Un dernier mot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Final -->
+    <section class="scene scene--center" id="scene-final" data-scene="final">
+      <div class="scene__content scene__content--narrow">
+        <p class="eyebrow">De tout cœur</p>
+        <div class="final-card reveal">
+          <p class="final-card__line">Peu importe où la vie nous mène,</p>
+          <p class="final-card__line final-card__line--gold">certaines pensées méritent d'être partagées.</p>
+          <div class="final-card__sep" aria-hidden="true"></div>
+          <p class="final-card__wish">Je te souhaite une magnifique année 2027<span id="name-final-wrap">, <span class="gold" id="name-final">toi</span></span>.</p>
+          <div class="signature">
+            <p class="signature__label">Avec toute mon affection,</p>
+            <p class="signature__name">Abdoulaye</p>
+            <p class="signature__note">Une création imaginée avec le cœur.</p>
+          </div>
+        </div>
+        <div class="final-actions reveal">
+          <button class="btn btn--ghost" id="btn-restart" type="button">Recommencer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="progress" aria-label="Progression">
+    <div class="progress__track"><div class="progress__fill" id="progress-fill"></div></div>
+    <span class="progress__text" id="progress-text">01 / 06</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Cette expérience a besoin de JavaScript pour s'afficher.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
